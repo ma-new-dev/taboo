@@ -4,40 +4,8 @@ import TransitionScreen from './components/TransitionScreen'
 import GameScreen from './components/GameScreen'
 import RoundSummaryScreen from './components/RoundSummaryScreen'
 import GameOverScreen from './components/GameOverScreen'
-import { wordCards } from './data/words'
+import { buildDeck, extendDeck, markPlayed } from './deck'
 import './App.css'
-
-const DECK_KEY = 'taboo_deck_v1'
-
-function shuffleIndices(n) {
-  const arr = Array.from({ length: n }, (_, i) => i)
-  for (let i = arr.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1))
-    ;[arr[i], arr[j]] = [arr[j], arr[i]]
-  }
-  return arr
-}
-
-// Load persisted deck from localStorage, or create a fresh one
-function loadDeck() {
-  try {
-    const raw = localStorage.getItem(DECK_KEY)
-    if (raw) {
-      const { indices, pos } = JSON.parse(raw)
-      if (Array.isArray(indices) && indices.length === wordCards.length && typeof pos === 'number') {
-        return { indices, pos }
-      }
-    }
-  } catch {}
-  const indices = shuffleIndices(wordCards.length)
-  return { indices, pos: 0 }
-}
-
-function saveDeck(indices, pos) {
-  try {
-    localStorage.setItem(DECK_KEY, JSON.stringify({ indices, pos }))
-  } catch {}
-}
 
 export const DEFAULT_SETTINGS = {
   timePerRound: 60,
@@ -67,22 +35,11 @@ export default function App() {
   const currentGiver = activePlayers[currentTeam.giverIndex % Math.max(activePlayers.length, 1)] || 'Player'
 
   function startGame(newSettings, newTeams) {
-    let { indices, pos } = loadDeck()
-
-    // All words used — reshuffle and start over
-    if (pos >= wordCards.length) {
-      indices = shuffleIndices(wordCards.length)
-      pos = 0
-    }
-
-    const newDeck = indices.map(i => wordCards[i])
-    saveDeck(indices, pos)
-
     setSettings(newSettings)
     setTeams(newTeams.map(t => ({ ...t, score: 0, giverIndex: 0 })))
     setTurnNumber(0)
-    setDeck(newDeck)
-    setCardIndex(pos)
+    setDeck(buildDeck())
+    setCardIndex(0)
     setScreen('transition')
   }
 
@@ -107,11 +64,9 @@ export default function App() {
       )
     )
 
-    // Clamp to deck length and persist the new position
-    const nextPos = Math.min(newCardIndex, wordCards.length)
-    setCardIndex(nextPos)
-    const { indices } = loadDeck()
-    saveDeck(indices, nextPos)
+    markPlayed(deck.slice(cardIndex, newCardIndex))
+    setDeck(extendDeck(deck, newCardIndex))
+    setCardIndex(newCardIndex)
 
     setLastActions(actions)
     setScreen('roundSummary')

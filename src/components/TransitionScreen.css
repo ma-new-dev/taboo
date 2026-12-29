@@ -1,9 +1,10 @@
 .transition-screen {
   min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 24px;
+  padding: calc(24px + env(safe-area-inset-top)) 24px calc(24px + env(safe-area-inset-bottom));
 }
 
 .transition-content {
@@ -92,4 +93,12 @@
 
 .ready-btn:active {
   transform: translateY(0);
+}
+
+@media (max-height: 760px) {
+  .round-badge { margin-bottom: 12px; }
+  .team-name { font-size: 2.4rem; margin-bottom: 14px; }
+  .giver-block { padding: 14px 24px; margin-bottom: 16px; }
+  .instructions { padding: 12px 20px; margin-bottom: 20px; }
+  .ready-btn { padding: 16px; }
 }

@@ -1,10 +1,11 @@
 .gameover-screen {
   min-height: 100vh;
+  min-height: 100dvh;
   background: linear-gradient(135deg, #1e1b4b 0%, #312e81 50%, #4c1d95 100%);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 24px;
+  padding: calc(24px + env(safe-area-inset-top)) 24px calc(24px + env(safe-area-inset-bottom));
   position: relative;
   overflow: hidden;
 }
@@ -141,4 +142,12 @@
 
 .play-again-btn:active {
   transform: translateY(0);
+}
+
+@media (max-height: 760px) {
+  .gameover-content { gap: 14px; }
+  .winner-emoji { font-size: 3.2rem; }
+  .winner-banner h1 { font-size: 2.2rem; }
+  .final-scores { padding: 14px; }
+  .play-again-btn { padding: 16px; }
 }
