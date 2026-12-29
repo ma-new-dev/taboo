@@ -1,15 +1,16 @@
 .setup-screen {
   min-height: 100vh;
+  min-height: 100dvh;
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding-bottom: 40px;
+  padding-bottom: calc(40px + env(safe-area-inset-bottom));
 }
 
 .setup-header {
   text-align: center;
-  padding: 40px 20px 20px;
+  padding: calc(40px + env(safe-area-inset-top)) 20px 20px;
   color: white;
 }
 
@@ -222,4 +223,28 @@
 
 .start-btn:active {
   transform: translateY(0);
+}
+
+.share-btn {
+  width: 100%;
+  padding: 16px;
+  background: rgba(255, 255, 255, 0.15);
+  color: white;
+  border: 2px solid rgba(255, 255, 255, 0.6);
+  border-radius: 18px;
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+
+.share-btn:active {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.share-msg {
+  margin-top: 10px;
+  min-height: 1.4em;
+  color: white;
+  text-align: center;
+  font-weight: 600;
+  overflow-wrap: anywhere;
 }

@@ -1,1 +1,14 @@
-IyBUYWJvbyBHYW1lIPCfjI4KCkEgZnVuIFRhYm9vIHdvcmQgZ3Vlc3NpbmcgZ2FtZSBmb3IgZmFtaWxpZXMsIGJ1aWx0IHdpdGggUmVhY3QuCgojIyBQbGF5IG9ubGluZQoKaHR0cHM6Ly9tYS1uZXctZGV2LmdpdGh1Yi5pby90YWJvby8KCiMjIFJ1biBsb2NhbGx5CgpgYGBiYXNoCm5wbSBpbnN0YWxsCm5wbSBydW4gZGV2CmBgYAo=
+# Taboo Game 🎮
+
+A fun Taboo word guessing game for families, built with React.
+
+## Play online
+
+https://ma-new-dev.github.io/taboo/
+
+## Run locally
+
+```bash
+npm install
+npm run dev
+```

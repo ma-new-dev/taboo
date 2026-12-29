@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import ShareButton from './ShareButton'
 import './SetupScreen.css'
 
 const PRESETS = [30, 60, 90, 120]
@@ -229,6 +230,8 @@ export default function SetupScreen({ onStart, defaultSettings }) {
         <button className="start-btn" onClick={handleStart}>
           🎉 Start Game!
         </button>
+
+        <ShareButton />
       </div>
     </div>
   )

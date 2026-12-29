@@ -1,12 +1,13 @@
 .summary-screen {
   min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
   background: #f8faff;
 }
 
 .summary-header {
-  padding: 32px 24px 28px;
+  padding: calc(32px + env(safe-area-inset-top)) 24px 28px;
   color: white;
   text-align: center;
 }
@@ -38,7 +39,7 @@
 
 .summary-body {
   flex: 1;
-  padding: 20px 16px 32px;
+  padding: 20px 16px calc(32px + env(safe-area-inset-bottom));
   display: flex;
   flex-direction: column;
   gap: 20px;

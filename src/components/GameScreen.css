@@ -1,6 +1,7 @@
 .countdown-screen,
 .done-screen {
   min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -50,7 +51,8 @@
 
 /* Main game layout */
 .game-screen {
-  min-height: 100vh;
+  height: 100vh;
+  height: 100dvh;
   display: flex;
   flex-direction: column;
   background: #f8faff;
@@ -60,7 +62,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 16px 20px;
+  padding: calc(16px + env(safe-area-inset-top)) 20px 16px;
   color: white;
 }
 
@@ -116,9 +118,9 @@
 /* Card */
 .card-area {
   flex: 1;
+  min-height: 0;
+  overflow-y: auto;
   display: flex;
-  align-items: center;
-  justify-content: center;
   padding: 20px;
 }
 
@@ -128,6 +130,7 @@
   box-shadow: 0 16px 48px rgba(0,0,0,0.12);
   width: 100%;
   max-width: 420px;
+  margin: auto;
   padding: 32px 28px 28px;
   text-align: center;
 }
@@ -196,7 +199,7 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 16px 8px;
+  padding: 16px 8px calc(16px + env(safe-area-inset-bottom));
   gap: 4px;
   transition: opacity 0.1s, transform 0.1s;
   border-right: 2px solid rgba(255,255,255,0.2);
@@ -241,4 +244,44 @@
   font-size: 0.7rem;
   opacity: 0.85;
   font-weight: 600;
+}
+
+/* Short screens, such as a folding phone's outer display */
+@media (max-height: 760px) {
+  .game-header {
+    padding-top: calc(8px + env(safe-area-inset-top));
+    padding-bottom: 8px;
+  }
+
+  .timer-display { font-size: 2.4rem; }
+  .score-bar { padding: 6px 20px; }
+  .card-area { padding: 10px 16px; }
+  .word-card { padding: 16px 20px; }
+
+  .word-to-guess {
+    font-size: clamp(1.8rem, 7.5vw, 2.4rem);
+    margin-bottom: 10px;
+  }
+
+  .taboo-divider { margin-bottom: 10px; }
+  .taboo-words { gap: 6px; }
+  .taboo-words li { padding: 5px 12px; }
+
+  .action-buttons button {
+    padding-top: 10px;
+    padding-bottom: calc(10px + env(safe-area-inset-bottom));
+    gap: 2px;
+  }
+
+  .btn-icon { font-size: 1.3rem; }
+}
+
+/* Even shorter: put the taboo words in two columns */
+@media (max-height: 600px) {
+  .taboo-words {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .taboo-words li:last-child { grid-column: 1 / -1; }
 }
